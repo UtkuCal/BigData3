@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${e.ename()} + ' - Expense Report'">Expense Report</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+    <h1 th:text="${e.ename()} + ' — Expense Report'">SCOTT — Expense Report</h1>
+    <p class="sub"><a href="/">&larr; All employees</a></p>
+</header>
+
+<p class="msg" th:if="${msg}" th:text="${msg}"></p>
+
+<section class="card">
+    <img class="photo big" th:src="@{/images/{f}(f=${e.img()})}" th:alt="${e.ename()}">
+    <table class="info">
+        <tr><th>Name</th><td th:text="${e.ename()}"></td></tr>
+        <tr><th>Job</th><td th:text="${e.job()}"></td></tr>
+        <tr><th>Manager</th><td th:text="${e.mgrName()} ?: '-'"></td></tr>
+        <tr><th>Salary</th><td th:text="${#numbers.formatDecimal(e.sal(), 1, 'COMMA', 2, 'POINT')}"></td></tr>
+        <tr><th>Commission</th><td th:text="${e.comm() != null} ? ${#numbers.formatDecimal(e.comm(), 1, 'COMMA', 2, 'POINT')} : '-'"></td></tr>
+        <tr><th>Department</th><td th:text="${e.dname()}"></td></tr>
+        <tr><th>Total Expense</th>
+            <td class="total" th:text="${detail != null} ? (${#numbers.formatDecimal(detail.total(), 1, 'COMMA', 2, 'POINT')} + ' (' + ${detail.count()} + ' purchases)') : 'Spark service not reachable'"></td></tr>
+    </table>
+</section>
+
+<form class="upload" method="post" enctype="multipart/form-data"
+      th:action="@{/employee/{id}/image(id=${e.empno()})}">
+    <label>Upload new photo to HDFS:</label>
+    <input type="file" name="file" accept="image/jpeg">
+    <button type="submit">Upload</button>
+</form>
+
+<h2>Recent expenses</h2>
+<table th:if="${detail != null}">
+    <thead><tr><th>Date / time</th><th>Description</th><th>Type</th><th>Count</th><th>Payment</th></tr></thead>
+    <tbody>
+    <tr th:each="r : ${detail.recent()}">
+        <td th:text="${r.date_time()}"></td>
+        <td th:text="${r.description()}"></td>
+        <td th:text="${r.type()}"></td>
+        <td class="num" th:text="${r.count()}"></td>
+        <td class="num" th:text="${#numbers.formatDecimal(r.payment(), 1, 'COMMA', 2, 'POINT')}"></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(detail.recent())}"><td colspan="5">No expenses yet.</td></tr>
+    </tbody>
+</table>
+</body>
+</html>

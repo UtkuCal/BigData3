@@ -1,0 +1,14 @@
+# Calisma sirasinda olusan dosyalar
+venv/
+logs/
+checkpoints/
+webapp/target/
+__pycache__/
+*.pid
+*.log
+*.yedek
+
+# IDE
+.idea/
+.vscode/
+*.iml
