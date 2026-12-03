@@ -50,7 +50,7 @@ Cassandra 5.0 · Hadoop 3.4 (HDFS) · MySQL 8.4 · Redis 8 · Python 3.12
 The scripts expect Kafka, Spark, Hadoop and Cassandra under `$HOME`
 (`kafka_2.13-3.9.1`, `spark-3.5.7-bin-hadoop3`, `hadoop`, `cassandra`).
 Adjust the paths in `start-all.sh` / `stop-all.sh` if yours differ. Also update
-`PYSPARK_PYTHON` in `start-all.sh` and the checkpoint path in `spark/kafka_to_cassandra.py`.
+`PYSPARK_PYTHON` in `start-all.sh` (the project is expected at `~/swe307-project3`).
 
 1. **Kafka topics**
    ```bash

@@ -1,3 +1,5 @@
+import os
+
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
@@ -60,7 +62,7 @@ def write_to_cassandra(batch_df, batch_id):
 
 query = (expenses.writeStream
          .foreachBatch(write_to_cassandra)
-         .option("checkpointLocation", "file:///home/utku/swe307-project3/checkpoints/kafka-to-cassandra")
+         .option("checkpointLocation", "file://" + os.path.expanduser("~/swe307-project3/checkpoints/kafka-to-cassandra"))
          .trigger(processingTime="1 second")
          .start())
 

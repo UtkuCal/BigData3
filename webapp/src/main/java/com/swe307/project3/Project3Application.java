@@ -5,7 +5,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cache.annotation.EnableCaching;
 
 @SpringBootApplication
-@EnableCaching   // Redis cache: MySQL ve HDFS sonuclari Redis'te tutulur
+@EnableCaching   // Redis cache: MySQL sorgu sonuclari Redis'te tutulur
 public class Project3Application {
     public static void main(String[] args) {
         SpringApplication.run(Project3Application.class, args);

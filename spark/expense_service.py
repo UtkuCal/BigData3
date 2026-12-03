@@ -90,4 +90,4 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     totals_all()  # ilk istek yavas olmasin diye Spark'i isit
     print(f"Expense service hazir: http://localhost:{PORT}/totals", flush=True)
-    ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
+    ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()

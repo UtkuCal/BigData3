@@ -12,14 +12,12 @@ import java.time.Duration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.cache.annotation.CacheEvict;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 /**
  * Personel fotograflari HDFS'te saklanir ve HDFS'ten okunur.
  * HDFS'e WebHDFS REST API ile baglanilir (ek Hadoop kutuphanesi gerekmez).
- * Okunan fotograflar Redis'te onbelleklenir; yeni fotograf yuklenince onbellek silinir.
+ * Fotograflar Redis'te tutulmaz; tarayici onbellege alir (Cache-Control, EmployeeController).
  */
 @Service
 public class HdfsImageService {
@@ -64,7 +62,7 @@ public class HdfsImageService {
         }
     }
 
-    /** Fotografi HDFS'e yazar (varsa ustune yazar) ve Redis'teki eski kopyayi siler. */
+    /** Fotografi HDFS'e yazar (varsa ustune yazar). */
     public void write(String fileName, byte[] data) throws IOException, InterruptedException {
         // 1. adim: namenode'a sor, datanode adresini (Location) al
         HttpRequest step1 = HttpRequest.newBuilder(URI.create(fileUrl(fileName, "CREATE") + "&overwrite=true"))
