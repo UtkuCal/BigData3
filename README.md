@@ -49,7 +49,8 @@ Cassandra 5.0 · Hadoop 3.4 (HDFS) · MySQL 8.4 · Redis 8 · Python 3.12
 
 The scripts expect Kafka, Spark, Hadoop and Cassandra under `$HOME`
 (`kafka_2.13-3.9.1`, `spark-3.5.7-bin-hadoop3`, `hadoop`, `cassandra`).
-Adjust the paths in `start-all.sh` / `stop-all.sh` if yours differ.
+Adjust the paths in `start-all.sh` / `stop-all.sh` if yours differ. Also update
+`PYSPARK_PYTHON` in `start-all.sh` and the checkpoint path in `spark/kafka_to_cassandra.py`.
 
 1. **Kafka topics**
    ```bash
@@ -70,12 +71,13 @@ Adjust the paths in `start-all.sh` / `stop-all.sh` if yours differ.
    hdfs dfs -mkdir -p /swe307/images
    hdfs dfs -put <photo-folder>/*.jpg /swe307/images/
    ```
-5. **Python environment**
+5. **Python environment** (for the simulator)
    ```bash
    python3 -m venv venv
-   venv/bin/pip install -r pos-simulator/requirements.txt pyspark==3.5.7
+   venv/bin/pip install -r pos-simulator/requirements.txt
    ```
-6. **Web app build**: `cd webapp && mvn -DskipTests package`
+6. **Redis**: `sudo apt install redis-server`
+7. **Web app build**: `cd webapp && mvn -DskipTests package`
 
 ## Run
 
